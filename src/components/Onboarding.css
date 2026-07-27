@@ -1,0 +1,29 @@
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.onboarding-panel {
+  width: 100%;
+  max-width: 400px;
+}
+
+.system-message {
+  text-align: center;
+}
+
+.system-message h3 {
+  color: var(--system-blue);
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.system-message p {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}

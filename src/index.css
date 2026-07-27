@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  /* System Core Colors */
+  --bg-dark: #030508;
+  --panel-bg: rgba(10, 15, 25, 0.85);
+  --panel-border: rgba(60, 100, 255, 0.4);
+  --system-blue: #3a86ff;
+  --system-blue-glow: rgba(58, 134, 255, 0.7);
+  --system-purple: #8338ec;
+  --system-purple-glow: rgba(131, 56, 236, 0.7);
+  --system-red: #ff006e;
+  --system-green: #38b000;
+  
+  --text-primary: #f0f4f8;
+  --text-secondary: #8892b0;
+  
+  --glass-blur: blur(16px);
+  --transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.theme-monarch {
+  --bg-dark: #05000a;
+  --panel-bg: rgba(15, 0, 25, 0.85);
+  --panel-border: rgba(131, 56, 236, 0.4);
+  --system-blue: #8338ec;
+  --system-blue-glow: rgba(131, 56, 236, 0.7);
+  --text-secondary: #a68acc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(var(--system-blue-rgb, 58,134,255), 0.05), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(131,56,236,0.05), transparent 40%),
+    linear-gradient(to bottom, var(--bg-dark) 0%, #000 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease;
+}
+
+/* Glass Panel Component */
+.system-panel {
+  background: var(--panel-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(58, 134, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Adding a subtle scanline effect to the panels for that digital vibe */
+.system-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+}
+.system-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.text-glow {
+  color: #fff;
+  text-shadow: 0 0 12px var(--system-blue-glow), 0 0 24px var(--system-blue);
+}
+
+.text-alert {
+  color: var(--system-red);
+  text-shadow: 0 0 12px rgba(255,0,110,0.6);
+}
+
+/* Form Elements */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.system-input {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 14px 16px;
+  border-radius: 8px;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  transition: var(--transition-fast);
+  width: 100%;
+}
+
+.system-input:focus {
+  border-color: var(--system-blue);
+  box-shadow: 0 0 15px var(--system-blue-glow);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.system-btn {
+  background: transparent;
+  border: 1px solid var(--system-blue);
+  color: var(--system-blue);
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-shadow: 0 0 8px var(--system-blue-glow);
+  width: 100%;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.system-btn:hover {
+  background: rgba(58, 134, 255, 0.15);
+  box-shadow: inset 0 0 20px var(--system-blue-glow), 0 0 30px var(--system-blue-glow);
+  color: #fff;
+  border-color: #fff;
+}
+
+.system-btn:active {
+  transform: scale(0.98);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+#root {
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
